@@ -305,7 +305,7 @@ export default function App() {
                 <div className="panel__frame">
                   <div className="panel__bar mono">
                     <i /><i /><i />
-                    <span>{p.live!.replace('https://', '')}</span>
+                    <span>{p.live!.replace('https://', '').replace(/\/$/, '')}</span>
                   </div>
                   {p.shot ? (
                     <img src={p.shot} alt={`Page d’accueil de ${p.title}`} loading="lazy" width={1440} height={900} />
@@ -445,7 +445,7 @@ export default function App() {
 function ProjectRow({ p, idx }: { p: Project; idx: string }) {
   const enter = () => (scene.hover = p.repo)
   const leave = () => (scene.hover = null)
-  const href = `https://github.com/mike23700/${p.repo}`
+  const href = p.private && p.live ? p.live : `https://github.com/mike23700/${p.repo}`
   return (
     <article className={`project${p.featured ? ' project--featured' : ''} reveal`} onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}>
       <span className="project__idx mono">{idx}</span>
@@ -475,14 +475,14 @@ function ProjectRow({ p, idx }: { p: Project; idx: string }) {
           ))}
         </ul>
         <div className="project__links">
-          {(p.links ?? [p.repo]).map((r) => (
+          {(p.private ? [] : (p.links ?? [p.repo])).map((r) => (
             <a key={r} href={`https://github.com/mike23700/${r}`} rel="noopener">
               {p.links ? r : 'Voir le code'} ↗
             </a>
           ))}
           {p.live && (
             <a className="project__live" href={p.live} rel="noopener">
-              En ligne ↗
+              {p.live.includes('play.google.com') ? 'Google Play ↗' : 'En ligne ↗'}
             </a>
           )}
         </div>

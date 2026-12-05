@@ -8,6 +8,7 @@ export type Project = {
   shot?: string
   facts?: [string, string][]
   featured?: boolean
+  private?: boolean // dépôt privé : pas de lien vers le code
   links?: string[]
 }
 export type Stratum = { id: string; label: string; period: string; depth: string; intro: string; projects: Project[] }
@@ -52,6 +53,21 @@ export const STRATA: Stratum[] = [
           ['0', 'UPDATE possible sur le grand livre'],
         ],
         featured: true,
+      },
+      {
+        repo: 'WiseNkap',
+        title: 'WiseNkap',
+        kind: 'Produit · app mobile sur Google Play',
+        summary:
+          'Application de gestion de budget pensée pour le Cameroun, en FCFA : revenus et dépenses, budgets par catégorie avec alertes, épargne et objectifs, transactions récurrentes, transferts entre comptes. Wise IA, un coach financier, fait le bilan du mois et répond par écrit ou à la voix. Publiée sur le Play Store, avec son site vitrine.',
+        stack: ['Flutter', 'Dart', 'Supabase', 'Edge Functions', 'PostgreSQL', 'Firebase', 'Hive', 'IA'],
+        facts: [
+          ['205', 'commits'],
+          ['8', 'mois de développement'],
+        ],
+        live: 'https://play.google.com/store/apps/details?id=com.wisenkap.app',
+        shot: '/shots/wisenkap.webp',
+        private: true,
       },
       {
         repo: 'EventCenter',
