@@ -1,4 +1,4 @@
-# Strates : portfolio de mike23700
+# Strates : portfolio de Michel Kengne (mike23700)
 
 Portfolio en coupe géologique : chaque dépôt GitHub est une couche d'une carotte 3D, de la surface (2026) aux fondations (2025).
 

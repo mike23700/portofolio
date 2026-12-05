@@ -18,7 +18,7 @@ export type Repo = [name: string, created: string, lang: string | null, sizeKb: 
    Modifie CONFIG pour ton nom, ton e-mail et tes liens : tout le site s'adapte. */
 
 export const CONFIG = {
-  name: 'Mike',
+  name: 'Michel Kengne',
   handle: 'mike23700',
   role: 'Développeur full-stack',
   // À vérifier : déduit des projets (Douala, cycle ICT4D). Laisse vide pour masquer.
